@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Escanear QR</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+    #qr-container {
+      margin-top: 20px;
+    }
+    #loading {
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔐 Escanea el código QR</h1>
+  <div id="loading">⌛ Esperando código QR...</div>
+  <div id="qr-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const qrContainer = document.getElementById('qr-container');
+    const loading = document.getElementById('loading');
+
+    socket.on('qr', qr => {
+      loading.style.display = 'none';
+      qrContainer.innerHTML = `<img src="${qr}" width="300" />`;
+      console.log("🧾 Código QR recibido y renderizado");
+    });
+
+    socket.on('authenticated', () => {
+      console.log("✅ Sesión autenticada, redirigiendo al chat...");
+      window.location.href = '/chat.html';
+    });
+
+    // Fallback: si en 15s no llega QR, se recarga la página
+    setTimeout(() => {
+      if (!qrContainer.querySelector('img')) {
+        loading.innerText = "⏳ Aún no se ha generado el QR... recargando";
+        location.reload();
+      }
+    }, 15000);
+  </script>
+</body>
+</html>

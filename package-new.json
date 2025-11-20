@@ -1,0 +1,93 @@
+{
+  "name": "whatsapp-node-server",
+  "version": "1.0.0",
+  "description": "Servidor Node.js profesional para WhatsApp Web usando Baileys con arquitectura modular",
+  "main": "server-new.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server-new.js",
+    "dev:watch": "nodemon server-new.js",
+    "dev:debug": "DEBUG=* node --inspect server-new.js",
+    "prod": "NODE_ENV=production node server-new.js",
+    "prod:pm2": "pm2 start ecosystem.config.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "logs": "tail -f logs/whatsapp-server.log",
+    "clean": "rm -rf auth/ && rm -rf logs/ && echo 'Cache y logs limpiados'",
+    "health": "curl -s http://localhost:3000/health | jq",
+    "status": "curl -s http://localhost:3000/status | jq",
+    "setup": "cp .env.example .env && echo 'Archivo .env creado. Por favor configurar variables.'",
+    "docs": "echo 'Documentación disponible en README.md'"
+  },
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "nodejs",
+    "express",
+    "socketio",
+    "webhook",
+    "laravel",
+    "messaging",
+    "api",
+    "professional"
+  ],
+  "author": "Tu Nombre <tu@email.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.6.0",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "qrcode": "^1.5.3",
+    "socket.io": "^4.7.4"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "nodemon": "^3.0.1",
+    "pm2": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tu-usuario/whatsapp-node-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tu-usuario/whatsapp-node-server/issues"
+  },
+  "homepage": "https://github.com/tu-usuario/whatsapp-node-server#readme",
+  "nodemonConfig": {
+    "watch": [
+      "src/"
+    ],
+    "ext": "js,json",
+    "ignore": [
+      "auth/",
+      "logs/",
+      "node_modules/",
+      "public/"
+    ],
+    "delay": 2000
+  },
+  "eslintConfig": {
+    "env": {
+      "node": true,
+      "es2021": true
+    },
+    "extends": "eslint:recommended",
+    "parserOptions": {
+      "ecmaVersion": 12,
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-console": "off",
+      "no-unused-vars": "warn",
+      "semi": ["error", "always"],
+      "quotes": ["error", "single"]
+    }
+  }
+}
